@@ -1,3 +1,4 @@
+require('dotenv').config();
 import React from 'react';
 import classes from './ModalForm.module.scss';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
@@ -6,7 +7,6 @@ import classNames from 'classnames';
 import axios from 'axios';
 import ModalSuccess from '../ModalSuccess';
 import ModalError from '../ModalError';
-
 const ModalForm = ({ modal, setModal, nameProduct }) => {
   const [nameForm, setNameForm] = React.useState('');
   const [phoneForm, setPhoneForm] = React.useState('');
