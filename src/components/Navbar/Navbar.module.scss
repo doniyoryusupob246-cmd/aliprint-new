@@ -25,6 +25,7 @@
       color: #000;
       text-transform: uppercase;
       font-size: 15px;
+      cursor: pointer;
 
       span {
         display: flex;
@@ -82,19 +83,16 @@
     &-link {
       text-decoration: none;
       color: #000;
+      display: flex;
+      gap: 5px;
 
-      li {
-        display: flex;
-        gap: 5px;
+      &:hover {
+        color: #ce1212;
       }
     }
 
     li {
       margin-bottom: 5px;
-
-      &:hover {
-        color: #ce1212;
-      }
     }
   }
 }
@@ -106,7 +104,8 @@
     }
 
     &__link {
-      a {
+      a,
+      &-a {
         font-size: 12px;
       }
     }
@@ -125,7 +124,8 @@
     }
 
     &__link {
-      a {
+      a,
+      &-a {
         font-size: 14px;
       }
     }

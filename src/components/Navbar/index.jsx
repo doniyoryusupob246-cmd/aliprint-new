@@ -34,9 +34,8 @@ const Navbar = ({ poligrafiya, tashqiRekalama, aksessuarlar }) => {
               className={classes['nav__close']}
             />
             <li className={classes['nav__link']}>
-              <a
+              <div
                 className={classes['nav__link-a']}
-                href="#!"
                 onMouseEnter={() => setPoligrafiyaMenu(true)}
                 onMouseLeave={() => setPoligrafiyaMenu(false)}>
                 <span>
@@ -50,19 +49,18 @@ const Navbar = ({ poligrafiya, tashqiRekalama, aksessuarlar }) => {
                       : classes['nav__dropdown']
                   }>
                   {poligrafiya.map((link) => (
-                    <Link className={classes['nav__dropdown-link']} key={link.url} to={link.url}>
-                      <li>
+                    <li key={link.url}>
+                      <Link className={classes['nav__dropdown-link']} to={link.url}>
                         {link.title} <span>{link.subtitle}</span>
-                      </li>
-                    </Link>
+                      </Link>
+                    </li>
                   ))}
                 </ul>
-              </a>
+              </div>
             </li>
             <li className={classes['nav__link']}>
-              <a
+              <div
                 className={classes['nav__link-a']}
-                href="#!"
                 onMouseEnter={() => setTashqiMenu(true)}
                 onMouseLeave={() => setTashqiMenu(false)}>
                 <span>
@@ -76,19 +74,18 @@ const Navbar = ({ poligrafiya, tashqiRekalama, aksessuarlar }) => {
                       : classes['nav__dropdown']
                   }>
                   {tashqiRekalama.map((link) => (
-                    <Link className={classes['nav__dropdown-link']} key={link.url} to={link.url}>
-                      <li>
+                    <li key={link.url}>
+                      <Link className={classes['nav__dropdown-link']} to={link.url}>
                         {link.title} <span>{link.subtitle}</span>
-                      </li>
-                    </Link>
+                      </Link>
+                    </li>
                   ))}
                 </ul>
-              </a>
+              </div>
             </li>
             <li className={classes['nav__link']}>
-              <a
+              <div
                 className={classes['nav__link-a']}
-                href="#!"
                 onMouseEnter={() => setAksessuarMenu(true)}
                 onMouseLeave={() => setAksessuarMenu(false)}>
                 <span>
@@ -102,14 +99,14 @@ const Navbar = ({ poligrafiya, tashqiRekalama, aksessuarlar }) => {
                       : classes['nav__dropdown']
                   }>
                   {aksessuarlar.map((link) => (
-                    <Link className={classes['nav__dropdown-link']} key={link.url} to={link.url}>
-                      <li>
+                    <li key={link.url}>
+                      <Link className={classes['nav__dropdown-link']} to={link.url}>
                         {link.title} <span>{link.subtitle}</span>
-                      </li>
-                    </Link>
+                      </Link>
+                    </li>
                   ))}
                 </ul>
-              </a>
+              </div>
             </li>
             <li className={classes['nav__link']}>
               <a className={classes['nav__link-a']} href="#hamkorlar">

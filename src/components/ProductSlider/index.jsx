@@ -16,22 +16,39 @@ const ProductSlider = ({ className, dataProduct }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
   const [modal, setModal] = React.useState(false);
   const [productName, setProductName] = React.useState('');
-  const clickBtn = (data, subData) => {
+  const clickBtn = (data) => {
+    setProductName([data.title, data.subtitle].filter(Boolean).join(' '));
     setModal(true);
-    setProductName(data, subData);
   };
 
   return (
     <div>
       <Swiper
+        // Loop включаем только там, где для него хватает миниатюр:
+        // до 450px они скрыты (display: none) и loop ловит 0 слайдов,
+        // а с 1123px на экран помещается 8 — нужно хотя бы 9.
         breakpoints={{
+          451: {
+            // задаём явно: при уходе с 1123 Swiper сам не вернёт базовое значение
+            slidesPerView: dataProduct.length - 1,
+            loop: true,
+          },
           1123: {
             slidesPerView: 8,
+            loop: dataProduct.length > 8,
           },
+        }}
+        // Если миниатюры инициализировались скрытыми (≤450px), Swiper не знает их размер
+        // и слайды. Пересчитываем до смены брейкпоинта, иначе loop снова увидит 0 слайдов.
+        onBeforeResize={(swiper) => {
+          if (!swiper.slides.length && swiper.el.offsetWidth) {
+            swiper.updateSize();
+            swiper.updateSlides();
+          }
         }}
         onSwiper={setThumbsSwiper}
         navigation={true}
-        loop={true}
+        loop={false}
         spaceBetween={20}
         slidesPerView={dataProduct.length - 1}
         freeMode={true}
@@ -64,7 +81,7 @@ const ProductSlider = ({ className, dataProduct }) => {
                 </h3>
                 <p className={classes['productSlider__item-text']}>{data.text}</p>
                 <button
-                  onClick={() => clickBtn(data.title + ' ' + data.subtitle)}
+                  onClick={() => clickBtn(data)}
                   className={classes['productSlider__item-btn']}>
                   Buyurtma berish
                 </button>
@@ -72,7 +89,7 @@ const ProductSlider = ({ className, dataProduct }) => {
               <div className={classes['productSlider__item-img']}>
                 <img src={data.image} alt="" />
                 <button
-                  onClick={() => clickBtn(data.title)}
+                  onClick={() => clickBtn(data)}
                   className={classes['productSlider__item-img-btn']}>
                   Buyurtma berish
                 </button>
@@ -82,7 +99,6 @@ const ProductSlider = ({ className, dataProduct }) => {
         ))}
       </Swiper>
       <ModalForm
-        setProductName={setProductName}
         nameProduct={productName}
         modal={modal}
         setModal={setModal}

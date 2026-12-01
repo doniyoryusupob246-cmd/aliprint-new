@@ -7,41 +7,18 @@ import ProductPage from './pages/ProductPage';
 import poligrafiya from './data/poligrafiya';
 import aksessuarlar from './data/aksessuarlar';
 import tashqiRekalama from './data/tashqiRekalama';
+// Ключ товара = последняя часть его url (/product/rollup -> rollup),
+// иначе ссылка не совпадёт с ключом (как было с «Roll up») и страница упадёт.
 const products = {};
-
-poligrafiya.map(
-  (item) =>
-    (products[item.title.toLowerCase()] = {
-      title: item.title,
-      text: item.text,
-      image: item.image,
-      url: item.url,
-    }),
-);
-
-aksessuarlar.map(
-  (item) =>
-    (products[item.title.toLowerCase()] = {
-      title: item.title,
-      subtitle: item.subtitle,
-      text: item.text,
-      image: item.image,
-      url: item.url,
-    }),
-);
-
-tashqiRekalama.map(
-  (item) =>
-    (products[item.title.toLowerCase()] = {
-      title: item.title,
-      subtitle: item.subtitle,
-      text: item.text,
-      image: item.image,
-      url: item.url,
-    }),
-);
-
-console.log(products);
+[...poligrafiya, ...aksessuarlar, ...tashqiRekalama].forEach((item) => {
+  products[item.url.split('/').pop()] = {
+    title: item.title,
+    subtitle: item.subtitle,
+    text: item.text,
+    image: item.image,
+    url: item.url,
+  };
+});
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
